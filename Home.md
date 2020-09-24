@@ -61,10 +61,10 @@ EOF
 **Deploy the Cluster Operator using the Helm command line tool**
 ```
 # Run a test od deployment
-helm install quarkuscoffeeshop --values values.yaml --dry-run
+helm install quarkuscoffeeshop/quarkuscoffeeshop-charts --generate-name --values values.yml --dry-run
 
 # Deploy quarkuscoffeeshop
-helm install quarkuscoffeeshop --values values.yaml --dry-run
+helm install quarkuscoffeeshop/quarkuscoffeeshop-charts --generate-name --values values.yml
 ```
 
 **Expose routes for Web and Customermocker**
