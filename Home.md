@@ -37,6 +37,11 @@ NAME             	URL
 quarkuscoffeeshop	https://quarkuscoffeeshop.github.io/quarkuscoffeeshop-helm/
 ```
 
+**Test the helm repo**
+```
+helm search repo quarkuscoffeeshop
+```
+
 **Configure values.yml**
 ```
 cat >values.yml<<EOF
