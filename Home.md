@@ -22,7 +22,7 @@ oc new-project <<NAMESPACE>
 ```
 
 **Run ansible playbook to install Red Hat AMQ and mongodb on target cluster**
-* [admin-tasks](admin-tasks/README.md)
+* [admin-tasks](https://github.com/tosin2013/quarkus-cafe-demo/tree/master/support/helm-deployment/admin-tasks)
 
 
 **Add the Quarkus Coffee Shop  Helm Chart repository**
