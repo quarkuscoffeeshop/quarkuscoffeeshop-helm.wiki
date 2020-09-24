@@ -14,7 +14,7 @@ $ chmod 700 get_helm.sh
 $ ./get_helm.sh
 ```
 
-### OpenShiftt 4.x  DeploymenInstructions 
+### OpenShiftt 4.x  Deployment Instructions 
 
 **Login to OpenShift and create project**
 ```
