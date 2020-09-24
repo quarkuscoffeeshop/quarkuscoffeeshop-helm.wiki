@@ -49,13 +49,6 @@ cat >values.yml<<EOF
 projectnamespace: <<NAMESPACE>>
 domain: <<DOMAIN>>
 kafka_cluster_name: cafe-cluster
-version:
-  barista: 3.0.0
-  core: 3.0.0
-  customermocker: 3.0.1
-  kitchen: 3.0.0
-  web: 3.0.0
-
 # Helm chart variables
 Release:
   Name: quarkuscoffeeshop-deployment
