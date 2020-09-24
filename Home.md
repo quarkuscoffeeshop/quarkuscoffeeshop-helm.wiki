@@ -60,7 +60,7 @@ EOF
 
 **Deploy the Cluster Operator using the Helm command line tool**
 ```
-# Run a test od deployment
+# Run a test of deployment
 helm install quarkuscoffeeshop/quarkuscoffeeshop-charts --generate-name --values values.yml --dry-run
 
 # Deploy quarkuscoffeeshop
