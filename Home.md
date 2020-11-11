@@ -100,12 +100,12 @@ Update the default values found in charts/quarkuscoffeeshop-charts/values.yaml
 
 Test Install quarkus application
 ```
-helm install quarkus-cafe-deployment quarkuscoffeeshop-charts/ --values charts/quarkuscoffeeshop-charts/values.yaml --dry-run
+helm install  quarkuscoffeeshop-deployment  quarkuscoffeeshop-charts/ --values quarkuscoffeeshop-charts/values.yaml  --dry-run
 ```
 
 **Install quarkus application**
 ```
-helm install quarkus-cafe-deployment quarkuscoffeeshop-charts/ --values charts/quarkuscoffeeshop-charts/values.yaml 
+helm install  quarkuscoffeeshop-deployment  quarkuscoffeeshop-charts/ --values quarkuscoffeeshop-charts/values.yaml
 ```
 
 **Expose routes for Web and Customermocker**
