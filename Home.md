@@ -23,7 +23,8 @@ oc new-project <<NAMESPACE>
 
 **Run ansible playbook to install Red Hat AMQ and mongodb on target cluster**
 ```
-$ ansible-playbook  deploy-quarkus-cafe.yml$ ansible-galaxy install tosin2013.quarkus_cafe_demo_role
+$ ansible-playbook  deploy-quarkus-cafe.yml
+$ ansible-galaxy install tosin2013.quarkus_cafe_demo_role
 $ export DOMAIN=ocp4.example.com
 $ export OCP_TOKEN=123456789
 $ cat >deploy-quarkus-cafe.yml<<YAML
