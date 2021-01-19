@@ -79,7 +79,7 @@ ansible-playbook -i inventory.yaml --tags=install --ask-become-pass main.yml
 ```
 ansible-playbook -i inventory.yaml --tags=createdb --ask-become-pass main.yml -vv
 ```
-For more Options see [postgres-operator](https://github.com/tosin2013/postgres-operator/blob/main/values.yaml)
+For more Options see [postgres-operator](https://github.com/tosin2013/postgres-operator)
 
 
 **Run ansible playbook to install Red Hat AMQ and mongodb on target cluster**
