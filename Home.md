@@ -28,13 +28,6 @@ $ git clone https://github.com/tosin2013/postgres-operator.git
 $ cd postgres-operator/
 ```
 
-**Update variables before run**
-```
-$ sed -i "/\bnamespace\b: */c\namespace: \"quarkuscoffeeshop-demo\"" values.yaml
-$ sed -i "/\pgo_operator_namespace\b: */c\pgo_operator_namespace: \"quarkuscoffeeshop-demo\"" values.yaml
-$ sed -i "/\db_user\b: */c\db_user: \"coffeeshop_admin"\" values.yaml
-```
-
 **Create inventory file**
 ```
 $ export DOMAIN=ocp4.example.com
