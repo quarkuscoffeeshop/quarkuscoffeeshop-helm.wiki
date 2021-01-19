@@ -1,6 +1,6 @@
 Welcome to the quarkuscoffeeshop-helm wiki!
 
-# Deploy Quarkus Cafe Using a helm chart
+# Deploy Quarkus Cafe 5.0 Using a helm chart
 ![Lint and Test Charts](https://github.com/quarkuscoffeeshop/quarkuscoffeeshop-helm/workflows/Lint%20and%20Test%20Charts/badge.svg)
 ![Release Charts](https://github.com/quarkuscoffeeshop/quarkuscoffeeshop-helm/workflows/Release%20Charts/badge.svg)
 
@@ -40,7 +40,7 @@ $ cat >deploy-quarkus-cafe.yml<<YAML
     project_namespace: quarkuscoffeeshop-demo
     delete_deployment: false
     skip_amq_install: false
-    skip_mongodb_operator_install: false
+    skip_mongodb_operator_install: true
     skip_quarkuscoffeeshop_helm_install: true
     domain: ${DOMAIN}
   roles:
