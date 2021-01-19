@@ -37,7 +37,6 @@ $ export DOMAIN=ocp4.example.com
 $ export OCP_TOKEN=123456789
 $ cat >inventory.yaml<<YAML
 ---
----
   all:
     hosts:
         localhost:
@@ -67,6 +66,7 @@ $ cat >inventory.yaml<<YAML
         # openshift_user: ''
         # openshift_password: ''
         openshift_token: '${OCP_TOKEN}'
+YAML
 ```
 
 **Install Postgres Database Operator**
