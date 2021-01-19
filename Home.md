@@ -21,11 +21,14 @@ $ ./get_helm.sh
 oc new-project <<NAMESPACE>
 ```
 
-**Install Postgres Operator**
+### Install Postgres Operator
+**git clone postgres-operator**
 ```
 $ git clone https://github.com/tosin2013/postgres-operator.git
 $ cd postgres-operator/
-# Updating Variables before run 
+```
+
+**Update variables before run***
 $ sed -i "/\bnamespace\b: */c\namespace: \"quarkuscoffeeshop-demo\"" values.yaml
 $ sed -i "/\pgo_operator_namespace\b: */c\pgo_operator_namespace: \"quarkuscoffeeshop-demo\"" values.yaml
 $ sed -i "/\db_user\b: */c\db_user: \"testuser"\" values.yaml
