@@ -21,6 +21,66 @@ $ ./get_helm.sh
 oc new-project <<NAMESPACE>
 ```
 
+**Install Postgres Operator**
+```
+$ git clone https://github.com/tosin2013/postgres-operator.git
+$ cd postgres-operator/
+# Updating Variables before run 
+$ sed -i "/\bnamespace\b: */c\namespace: \"quarkuscoffeeshop-demo\"" values.yaml
+$ sed -i "/\pgo_operator_namespace\b: */c\pgo_operator_namespace: \"quarkuscoffeeshop-demo\"" values.yaml
+$ sed -i "/\db_user\b: */c\db_user: \"testuser"\" values.yaml
+```
+
+**Create inventory file**
+```
+$ export DOMAIN=ocp4.example.com
+$ export OCP_TOKEN=123456789
+$ cat >inventory.yaml<<YAML
+---
+    all:
+        hosts:
+            localhost:
+        vars:
+            ansible_connection: local
+            config_path: "{{ playbook_dir }}/values.yaml"
+            # ==================
+            # Installation Methods
+            # One of the following blocks must be updated:
+            # - Deploy into Kubernetes
+            # - Deploy into Openshift
+
+            # Deploy into Kubernetes
+            # ==================
+            # Note: Context name can be found using:
+            #   kubectl config current-context
+            # ==================
+            # kubernetes_context: ''
+
+            # Deploy into Openshift
+            # ==================
+            # Note: openshift_host can use the format https://URL:PORT
+            # Note: openshift_token can be used for token authentication
+            # ==================
+            openshift_host: 'https://api.cluster-aaaa.aaaa.example.opentlc.com:6443'
+            openshift_skip_tls_verify: true
+            # openshift_user: ''
+            # openshift_password: ''
+            openshift_token: 'sha256~Ch@ng3Tok3n'
+```
+
+**Install Postgres Database Operator**
+*As sudo user*
+```
+ansible-playbook -i inventory.yaml --tags=install --ask-become-pass main.yml
+```
+**Create Database Cluster**
+**As sudo user**
+```
+ansible-playbook -i inventory.yaml --tags=createdb --ask-become-pass main.yml -vv
+```
+For more Options see [postgres-operator](https://github.com/tosin2013/postgres-operator/blob/main/values.yaml)
+
+
 **Run ansible playbook to install Red Hat AMQ and mongodb on target cluster**
 ```
 $ ansible-galaxy collection install community.kubernetes
