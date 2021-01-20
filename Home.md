@@ -181,10 +181,10 @@ git  clone https://github.com/quarkuscoffeeshop/quarkuscoffeeshop-helm.git
 ```
 cd quarkuscoffeeshop-helm/charts
 ```
+#### Development Tips
+* **Update the default values found in `quarkuscoffeeshop-helm/charts/quarkuscoffeeshop-charts/values.yaml`**. 
 
-**Update the default values found in `quarkuscoffeeshop-helm/charts/quarkuscoffeeshop-charts/values.yaml`**. 
-
-**Optional: Edit files in the `quarkuscoffeeshop-helm/charts/quarkuscoffeeshop-charts/templates` folder to modify the deployment configs**. 
+* **Optional: Edit files in the `quarkuscoffeeshop-helm/charts/quarkuscoffeeshop-charts/templates` folder to modify the deployment configs**. 
 
 **Test Install quarkus application**
 ```
