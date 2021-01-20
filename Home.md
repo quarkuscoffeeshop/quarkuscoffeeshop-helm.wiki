@@ -201,5 +201,5 @@ oc expose svc/quarkuscoffeeshop-customermocker
 
 **Uninstall quarkus application**
 ```
-helm uninstall quarkus-cafe-deployment
+helm uninstall  quarkuscoffeeshop-deployment
 ```
