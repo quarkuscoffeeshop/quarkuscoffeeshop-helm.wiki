@@ -79,12 +79,14 @@ ansible-playbook -i inventory.yaml --tags=createdb --ask-become-pass main.yml -v
 For more Options see [postgres-operator](https://github.com/tosin2013/postgres-operator)
 
 
-**Run ansible playbook to install Red Hat AMQ and mongodb on target cluster**
+**Run ansible playbook to install Red Hat AMQ and Postgres on target cluster**
 ```
 $ ansible-galaxy collection install community.kubernetes
 $ ansible-galaxy install tosin2013.quarkus_cafe_demo_role
 $ export DOMAIN=ocp4.example.com
 $ export OCP_TOKEN=123456789
+$ export POSTGRES_PASSWORD=123456789
+$ export STORE_ID=ATLANTA
 $ cat >deploy-quarkus-cafe.yml<<YAML
 - hosts: localhost
   become: yes
@@ -98,9 +100,12 @@ $ cat >deploy-quarkus-cafe.yml<<YAML
     project_namespace: quarkuscoffeeshop-demo
     delete_deployment: false
     skip_amq_install: false
+    skip_configure_postgres: false
     skip_mongodb_operator_install: true
     skip_quarkuscoffeeshop_helm_install: true
     domain: ${DOMAIN}
+    postgres_password: "${POSTGRES_PASSWORD}"
+    storeid: ${STORE_ID}
   roles:
     - tosin2013.quarkus_cafe_demo_role
 YAML
