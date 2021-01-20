@@ -76,10 +76,11 @@ ansible-playbook -i inventory.yaml --tags=install --ask-become-pass main.yml
 ```
 ansible-playbook -i inventory.yaml --tags=createdb --ask-become-pass main.yml -vv
 ```
+*The password will be found in the TASK [pgo-operator : Configure Database cluster] output*
 For more Options see [postgres-operator](https://github.com/tosin2013/postgres-operator)
 
 
-**Run ansible playbook to install Red Hat AMQ and Postgres on target cluster**
+### Run ansible playbook to install Red Hat AMQ and Configure Postgres on target cluster
 ```
 $ ansible-galaxy collection install community.kubernetes
 $ ansible-galaxy install tosin2013.quarkus_cafe_demo_role
