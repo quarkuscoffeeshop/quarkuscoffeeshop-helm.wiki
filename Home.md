@@ -114,6 +114,7 @@ YAML
 $ ansible-playbook  deploy-quarkus-cafe.yml
 ```
 
+### To deploy quarkuscoffeeshop using a helm chart
 **Add the Quarkus Coffee Shop  Helm Chart repository**
 ```
 helm repo add quarkuscoffeeshop https://quarkuscoffeeshop.github.io/quarkuscoffeeshop-helm/
@@ -138,6 +139,8 @@ cat >values.yml<<EOF
 projectnamespace: <<NAMESPACE>>
 domain: <<DOMAIN>>
 kafka_cluster_name: cafe-cluster
+pgsql_password: <<CHANGEPASSWORD>>
+storeid: <<CHANGESTOREID>>
 # Helm chart variables
 Release:
   Name: quarkuscoffeeshop-deployment
@@ -168,26 +171,20 @@ oc expose svc/quarkuscoffeeshop-customermocker
 helm uninstall quarkus-cafe-deployment
 ```
 
-### Kubernertes Cluster Instructions - WIP
-**Add the Strimzi Helm Chart repository**
+## Helm contribution and development instructions
+**Git clone repo to laptop**
 ```
-helm repo add strimzi https://strimzi.io/charts/ 
-```
-
-**Deploy the Cluster Operator using the Helm command line tool**
-```
-helm install strimzi/strimzi-kafka-operator
+git  clone https://github.com/quarkuscoffeeshop/quarkuscoffeeshop-helm.git
 ```
 
-**Deploy monogodb using helm chart**  
-work in progress
+**cd into quarkuscoffeeshop-helm/charts**
+```
+cd quarkuscoffeeshop-helm/charts
+```
 
-## Developer Tasks 
-cd into charts/quarkuscoffeeshop-charts  
-
-Update the default values found in charts/quarkuscoffeeshop-charts/values.yaml  
-
-Test Install quarkus application
+**Update the default values found in `quarkuscoffeeshop-helm/charts/quarkuscoffeeshop-charts/values.yaml`**
+**Optional: Edit files in the `quarkuscoffeeshop-helm/charts/quarkuscoffeeshop-charts/templates` folder to modify the deployment configs**
+**Test Install quarkus application**
 ```
 helm install  quarkuscoffeeshop-deployment  quarkuscoffeeshop-charts/ --values quarkuscoffeeshop-charts/values.yaml  --dry-run
 ```
@@ -199,7 +196,7 @@ helm install  quarkuscoffeeshop-deployment  quarkuscoffeeshop-charts/ --values q
 
 **Expose routes for Web and Customermocker**
 
-The Helm chart does not currently expose the routes for our Web UI or the Customermocker service.  You will need to log in and expose them using oc:
+*The Helm chart does not currently expose the routes for our Web UI or the Customermocker service.  You will need to log in and expose them using oc:*
 
 ```shell script
 oc expose svc/quarkuscoffeeshop-web
