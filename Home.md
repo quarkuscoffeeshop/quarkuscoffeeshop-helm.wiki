@@ -76,7 +76,7 @@ ansible-playbook -i inventory.yaml --tags=install --ask-become-pass main.yml
 ```
 ansible-playbook -i inventory.yaml --tags=createdb --ask-become-pass main.yml -vv
 ```
-*The password will be found in the TASK [pgo-operator : Configure Database cluster] output*. 
+*The password will be found in the **TASK [pgo-operator : Configure Database cluster]** output*. 
 
 For more Postgress deployment Options see [postgres-operator](https://github.com/tosin2013/postgres-operator)
 
