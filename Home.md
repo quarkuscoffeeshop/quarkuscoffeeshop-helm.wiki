@@ -85,7 +85,7 @@ ansible-playbook -i inventory.yaml --tags=install  main.yml
 ```
 ansible-playbook -i inventory.yaml --tags=createdb main.yml -vv
 ```
-
+*The password is saved under `cat /tmp/postgres-info.txt`*
 *The password will be found in the `TASK [pgo-operator : Configure Database cluster]` output*. 
 
 For more Postgress deployment Options see [postgres-operator](https://github.com/tosin2013/postgres-operator)
@@ -190,6 +190,7 @@ git  clone https://github.com/quarkuscoffeeshop/quarkuscoffeeshop-helm.git
 ```
 cd quarkuscoffeeshop-helm/charts
 ```
+
 #### Development Tips
 * **Update the default values found in `quarkuscoffeeshop-helm/charts/quarkuscoffeeshop-charts/values.yaml`**. 
 
