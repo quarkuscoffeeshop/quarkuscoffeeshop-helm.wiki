@@ -83,7 +83,7 @@ ansible-playbook -i inventory.yaml --tags=install  main.yml
 **Create Database Cluster**
 
 ```
-ansible-playbook -i inventory.yaml --tags=createdb --ask-become-pass main.yml -vv
+ansible-playbook -i inventory.yaml --tags=createdb main.yml -vv
 ```
 
 *The password will be found in the `TASK [pgo-operator : Configure Database cluster]` output*. 
