@@ -22,6 +22,15 @@ oc new-project <<NAMESPACE>
 ```
 
 ### Install Postgres Operator
+**switch to root user**
+```
+sudo su - root
+```
+**cd into temp directory**
+```
+cd /tmp
+```
+
 **git clone postgres-operator**
 ```
 $ git clone https://github.com/tosin2013/postgres-operator.git
