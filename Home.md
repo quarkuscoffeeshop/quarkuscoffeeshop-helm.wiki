@@ -95,7 +95,6 @@ $ cat >deploy-quarkus-cafe.yml<<YAML
   vars:
     openshift_token: ${OCP_TOKEN}
     openshift_url: https://api.${DOMAIN}:6443
-    use_kubeconfig: false
     insecure_skip_tls_verify: true
     default_owner: ${USER}
     default_group: ${USER}
