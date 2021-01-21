@@ -85,8 +85,8 @@ ansible-playbook -i inventory.yaml --tags=install  main.yml
 ```
 ansible-playbook -i inventory.yaml --tags=createdb main.yml -vv
 ```
-*The password is saved under `cat /tmp/postgres-info.txt`*
-*The password will be found in the `TASK [pgo-operator : Configure Database cluster]` output*. 
+*The password is saved under `cat /tmp/postgres-info.txt`*. 
+*The password will also be found in the `TASK [pgo-operator : Configure Database cluster]` output*. 
 
 For more Postgress deployment Options see [postgres-operator](https://github.com/tosin2013/postgres-operator)
 
