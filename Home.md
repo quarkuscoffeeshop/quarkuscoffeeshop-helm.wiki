@@ -22,7 +22,7 @@ oc new-project <<NAMESPACE>
 ```
 
 ### Install Postgres Operator
-**switch to root user**
+**OPTIONAL: switch to root user**
 ```
 sudo su - root
 ```
