@@ -22,15 +22,6 @@ oc new-project <<NAMESPACE>
 ```
 
 ### Install Postgres Operator
-**OPTIONAL: switch to root user**
-```
-sudo su - root
-```
-**cd into temp directory**
-```
-cd /tmp
-```
-
 **Install postgres-operator using deploy-postgres-operator.sh**
 ```
 $ curl -OL https://raw.githubusercontent.com/tosin2013/postgres-operator/main/scripts/deploy-postgres-operator.sh
