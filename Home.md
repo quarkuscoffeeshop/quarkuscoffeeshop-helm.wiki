@@ -33,94 +33,36 @@ cd /tmp
 
 **git clone postgres-operator**
 ```
-$ git clone https://github.com/tosin2013/postgres-operator.git
-$ cd postgres-operator/
+$ curl -OL https://raw.githubusercontent.com/tosin2013/postgres-operator/main/scripts/deploy-postgres-operator.sh
+$ chmod +x deploy-postgres-operator.sh
+$ ./deploy-postgres-operator.sh 
+./deploy-postgres-operator.sh [OPTION]
+ Options:
+  -d      Add domain 
+  -t      OpenShift Token
+  -u      Uninstall deployment
+  To deploy postgres-operator playbooks
+  ./deploy-postgres-operator.sh  -d ocp4.example.com -o sha-123456789 
+  To Delete postgres-operator playbooks from OpenShift
+  ./deploy-postgres-operator.sh  -d ocp4.example.com -o sha-123456789 -u true
 ```
-
-**Create inventory file**
-```
-$ export DOMAIN=ocp4.example.com
-$ export OCP_TOKEN=123456789
-$ cat >inventory.yaml<<YAML
----
-  all:
-    hosts:
-        localhost:
-    vars:
-        ansible_connection: local
-        config_path: "{{ playbook_dir }}/values.yaml"
-        # ==================
-        # Installation Methods
-        # One of the following blocks must be updated:
-        # - Deploy into Kubernetes
-        # - Deploy into Openshift
-
-        # Deploy into Kubernetes
-        # ==================
-        # Note: Context name can be found using:
-        #   kubectl config current-context
-        # ==================
-        # kubernetes_context: ''
-
-        # Deploy into Openshift
-        # ==================
-        # Note: openshift_host can use the format https://URL:PORT
-        # Note: openshift_token can be used for token authentication
-        # ==================
-        openshift_host: 'https://api.${DOMAIN}:6443'
-        openshift_skip_tls_verify: true
-        # openshift_user: ''
-        # openshift_password: ''
-        openshift_token: '${OCP_TOKEN}'
-YAML
-```
-
-**Install Postgres Database Operator**
-```
-ansible-playbook -i inventory.yaml --tags=install  main.yml
-```
-
-**Create Database Cluster**
-
-```
-ansible-playbook -i inventory.yaml --tags=createdb main.yml -vv
-```
-*The password is saved under `cat /tmp/postgres-info.txt`*. 
-*The password will also be found in the `TASK [pgo-operator : Configure Database cluster]` output*. 
 
 For more Postgress deployment Options see [postgres-operator](https://github.com/tosin2013/postgres-operator)
 
 
-### Run ansible playbook to install Red Hat AMQ and Configure Postgres on target cluster
+### Run deploy-quarkuscoffeeshop-ansible.sh to install Red Hat AMQ and Configure Postgres on the target cluster
 ```
-$ ansible-galaxy collection install community.kubernetes
-$ ansible-galaxy install tosin2013.quarkus_cafe_demo_role
-$ export DOMAIN=ocp4.example.com
-$ export OCP_TOKEN=123456789
-$ export POSTGRES_PASSWORD=123456789
-$ export STORE_ID=ATLANTA
-$ cat >deploy-quarkus-cafe.yml<<YAML
-- hosts: localhost
-  become: yes
-  vars:
-    openshift_token: ${OCP_TOKEN}
-    openshift_url: https://api.${DOMAIN}:6443
-    insecure_skip_tls_verify: true
-    default_owner: ${USER}
-    default_group: ${USER}
-    project_namespace: quarkuscoffeeshop-demo
-    delete_deployment: false
-    skip_amq_install: false
-    skip_configure_postgres: false
-    skip_mongodb_operator_install: true
-    skip_quarkuscoffeeshop_helm_install: true
-    domain: ${DOMAIN}
-    postgres_password: "${POSTGRES_PASSWORD}"
-    storeid: ${STORE_ID}
-  roles:
-    - tosin2013.quarkus_cafe_demo_role
-YAML
-$ ansible-playbook  deploy-quarkus-cafe.yml
+$ curl -OL https://raw.githubusercontent.com/quarkuscoffeeshop/quarkuscoffeeshop-ansible/dev/files/deploy-quarkuscoffeeshop-ansible.sh
+$ chmod +x deploy-quarkuscoffeeshop-ansible.sh
+$ cat >env.variables<<EOF
+ACM_WORKLOADS=n
+AMQ_STREAMS=y
+CONFIGURE_POSTGRES=y
+MONGODB_OPERATOR=n
+MONGODB=n
+HELM_DEPLOYMENT=n
+EOF
+$ ./deploy-quarkuscoffeeshop-ansible.sh -d ocp4.example.com -t sha-123456789 -p 123456789 -s ATLANTA
 ```
 
 ### To deploy quarkuscoffeeshop using a helm chart
