@@ -31,7 +31,7 @@ sudo su - root
 cd /tmp
 ```
 
-**git clone postgres-operator**
+**Install postgres-operator using deploy-postgres-operator.sh**
 ```
 $ curl -OL https://raw.githubusercontent.com/tosin2013/postgres-operator/main/scripts/deploy-postgres-operator.sh
 $ chmod +x deploy-postgres-operator.sh
